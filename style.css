@@ -1,0 +1,370 @@
+/* 基礎設定：米黃水彩紙底色與護眼深棕文字 */
+:root {
+    --bg-cream: #faf5e8;        /* 溫潤米黃底色 */
+    --card-bg: #fffdf7;         /* 卡片象牙白 */
+    --accent-green: #8fb889;    /* 嫩葉綠 */
+    --accent-green-light: #e4f0e1;
+    --accent-orange: #f2b872;   /* 淡橘黃 */
+    --accent-yellow: #f7e396;   /* 鵝黃 */
+    --text-dark: #4a4238;       /* 溫和深咖啡字色 */
+    --text-muted: #827769;
+    --border-soft: #e6dec8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: "Noto Serif TC", "Shippori Mincho", serif;
+    line-height: 1.6;
+    /* 防止全站文字與圖片被隨意反白拖曳 */
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* 頂部雙標題區 */
+.site-header {
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+.leaf-deco {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;                /* 愛心之間的間距，可依喜好微調 */
+    margin-bottom: 16px;
+    width: 100%;
+    overflow: hidden;
+    padding: 6px 0;
+}
+
+.leaf-deco img {
+    flex-shrink: 0;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    pointer-events: none;
+}
+
+/* 大愛心 (1:1 顯示，或改成 46px 為 2 倍顯示) */
+.heart-big {
+    width: 23px;
+    height: 23px;
+    animation: floatBig 2.8s ease-in-out infinite;
+}
+
+/* 小愛心 ( 1:1 顯示，或改成 38px 為 2 倍顯示) */
+.heart-small {
+    width: 19px;
+    height: 19px;
+}
+.heart-small.flip {
+    transform: scaleY(-1);
+    animation: floatSmallFlip 2.8s ease-in-out infinite;
+    animation-delay: 0.4s;
+}
+
+@keyframes floatBig {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes floatSmallFlip {
+    0%, 100% { transform: scaleY(-1) translateY(0px); }
+    50% { transform: scaleY(-1) translateY(-3px); }
+}
+
+.main-title {
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.sub-title {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 16px;
+    background-color: var(--accent-green-light);
+    color: #537a4e;
+    border-radius: 20px;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.site-desc {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* 分類篩選按鈕列 */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 20px 30px;
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-soft);
+    color: var(--text-dark);
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-btn:hover {
+    background-color: var(--accent-yellow);
+    border-color: var(--accent-orange);
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background-color: var(--accent-green);
+    border-color: var(--accent-green);
+    color: #ffffff;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(143, 184, 137, 0.35);
+}
+
+/* 瀑布流主容器 */
+.gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.masonry-grid {
+    column-count: 4;
+    column-gap: 20px;
+}
+
+@media (max-width: 1024px) {
+    .masonry-grid { column-count: 3; }
+}
+@media (max-width: 768px) {
+    .masonry-grid { column-count: 2; column-gap: 14px; }
+}
+
+/* 單張圖鑑卡片 */
+.art-card {
+    break-inside: avoid;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(74, 66, 56, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.art-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-orange);
+    box-shadow: 0 8px 20px rgba(242, 184, 114, 0.25);
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    background-color: #f5efe0;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    pointer-events: none; /* 禁止直接拖曳圖片 */
+}
+
+/* 像素畫專屬銳利化設定 */
+.pixel-art img {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 防盜透明遮罩層 */
+.anti-theft-shield {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 2;
+}
+
+.card-caption {
+    padding: 12px 14px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+.card-category {
+    font-size: 12px;
+    color: #6b8e66;
+    margin-top: 2px;
+}
+
+/* 頁尾 */
+.site-footer {
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px dashed var(--border-soft);
+}
+
+/* 大圖圖鑑彈出視窗 (Modal) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(74, 66, 56, 0.7);
+    backdrop-filter: blur(3px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-card {
+    background-color: var(--card-bg);
+    border: 3px solid var(--accent-green);
+    border-radius: 18px;
+    max-width: 880px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--accent-yellow);
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+    background-color: var(--accent-orange);
+    color: #fff;
+}
+
+.modal-image-box {
+    flex: 1.4;
+    background-color: #f3ece0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+    overflow: auto;
+}
+
+.modal-image-box img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.modal-info-box {
+    flex: 1;
+    padding: 30px 25px;
+    overflow-y: auto;
+    border-left: 1.5px dashed var(--border-soft);
+}
+
+.modal-tag {
+    display: inline-block;
+    background-color: var(--accent-green-light);
+    color: #537a4e;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 3px 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.modal-meta {
+    list-style: none;
+    background-color: var(--bg-cream);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.modal-meta li {
+    margin-bottom: 6px;
+}
+.modal-meta li:last-child {
+    margin-bottom: 0;
+}
+
+.modal-story {
+    font-size: 15px;
+    color: var(--text-dark);
+    white-space: pre-line;
+    line-height: 1.8;          /* 日文與漢字混排時，行距拉寬到 1.8 閱讀起來最舒服 */
+    word-break: normal;        /* 避免日文單字或英文在奇怪的地方被切斷 */
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 768px) {
+    .modal-card {
+        flex-direction: column;
+        max-height: 92vh;
+    }
+    .modal-image-box {
+        max-height: 50vh;
+    }
+    .modal-info-box {
+        border-left: none;
+        border-top: 1.5px dashed var(--border-soft);
+        padding: 20px;
+    }
+}

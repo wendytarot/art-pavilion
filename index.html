@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>無聲詩亭 | ***のGallery</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 頂部雙標題區 -->
+    <header class="site-header">
+        <div class="leaf-deco" id="heart-banner"></div>
+        <h1 class="main-title">無聲詩亭</h1>
+        <p class="sub-title">***のGallery</p>
+        <p class="site-desc">插畫・手作收藏館</p>
+    </header>
+
+    <!-- 分類篩選按鈕 -->
+    <nav class="filter-bar" id="filter-bar">
+        
+        <button class="filter-btn active" data-category="all">全部作品</button>
+        <button class="filter-btn" data-category="pixel">像素畫</button>
+        <button class="filter-btn" data-category="handdrawn">手繪插畫</button>
+        <button class="filter-btn" data-category="digital">數位電繪</button>
+        <button class="filter-btn" data-category="oil">油畫</button>
+        <button class="filter-btn" data-category="craft">手工藝品</button>
+    </nav>
+
+    <!-- 瀑布流作品展示區 -->
+    <main class="gallery-container">
+        <div class="masonry-grid" id="gallery-grid">
+            <!-- 作品卡片會由 artworks.js 自動生成在這裡 -->
+        </div>
+    </main>
+
+    <!-- 頁尾版權宣告 -->
+    <footer class="site-footer">
+        <p>© 無聲詩亭之亭 / ***のGallery. All Rights Reserved. 作品版權所有，請勿擅自轉載或商業使用。</p>
+    </footer>
+
+    <!-- 點開大圖的 RPG 圖鑑視窗 (Lightbox) -->
+    <div class="modal-overlay" id="art-modal">
+        <div class="modal-card">
+            <button class="close-btn" id="close-modal" title="關閉">✕</button>
+            
+            <!-- 左側：大圖與防盜透明遮罩 -->
+            <div class="modal-image-box">
+                <img id="modal-img" src="" alt="作品預覽" draggable="false">
+                <div class="anti-theft-shield"></div>
+            </div>
+
+            <!-- 右側：圖鑑資訊欄 -->
+            <div class="modal-info-box">
+                <span class="modal-tag" id="modal-category">分類</span>
+                <h2 class="modal-title" id="modal-title">作品名稱</h2>
+                
+                <ul class="modal-meta">
+                    <li id="meta-medium-row"><strong>媒材：</strong><span id="modal-medium"></span></li>
+                    <li id="meta-date-row"><strong>日期：</strong><span id="modal-date"></span></li>
+                </ul>
+
+                <div class="modal-story" id="modal-story">
+                    <!-- 作品小故事 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="artworks.js"></script>
+</body>
+</html>
