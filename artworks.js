@@ -52,12 +52,11 @@ const artworks = [
     {
         title: "Hydrangeas girl in rain",
         category: "digital",
-        file: "images/Hydrangeas_girl_in_rain.jpg",
+        file: "images/hydrangeas_girl_in_rain.jpg",
         medium: "數位插畫",
         date: "2025",
-        story: "外には雨が降り、内には花が咲く。"
-    }
-
+        story: "外には雨が降り、內には花が咲く。"
+    },
 ];
 
 // ================= 以下為網頁自動運作程式，通常不需修改 =================
