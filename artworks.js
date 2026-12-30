@@ -3,7 +3,7 @@ const categoryNames = {
     pixel: "像素畫",
     handdrawn: "手繪插畫",
     digital: "數位電繪",
-    oil: "油畫",
+    acrylic: "壓克力",
     craft: "手工藝品"
 };
 
@@ -24,6 +24,14 @@ const artworks = [
         medium: "代針筆・手繪",
         date: "",
         story: "難得畫了平時不常涉獵的領域，生物的鱗片和羽毛好難畫啊！"
+    },
+    {
+        title: "into_the_unknown",
+        category: "acrylic",
+        file: "images/into_the_unknown.jpg",
+        medium: "壓克力厚塗",
+        date: "2025",
+        story: ""
     },
     {
         title: "gift for you",
