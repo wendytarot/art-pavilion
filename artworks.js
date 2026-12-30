@@ -2,18 +2,18 @@
 const categoryNames = {
     pixel: "像素畫",
     handdrawn: "手繪插畫",
-    digital: "數位電繪",
+    digital: "數位繪圖",
     acrylic: "壓克力",
-    craft: "手工藝品"
+    craft: "手工藝"
 };
 
-// 【你的作品清單】以後新增作品，只要複製下面其中一個 { ... }, 貼上修改即可！
+// 【作品清單】
 const artworks = [
     {
         title: "Merry Christmas — 聖誕圖示集",
         category: "pixel",
         file: "images/christmas_pixel_flat.png",
-        medium: "像素平塗 / 圖示網格 (PNG)",
+        medium: "像素繪製 (PNG)",
         date: "2025",
         story: "嘗試無漸層的平塗色塊與網格排版。參考了毛衣的編織圖騰感"
     },
@@ -26,9 +26,9 @@ const artworks = [
         story: "難得畫了平時不常涉獵的領域，生物的鱗片和羽毛好難畫啊！"
     },
     {
-        title: "into_the_unknown",
+        title: "Bedewed Forest of Berries",
         category: "acrylic",
-        file: "images/into_the_unknown.jpg",
+        file: "images/bedewed_forest.jpg",
         medium: "壓克力厚塗",
         date: "2025",
         story: ""
@@ -39,13 +39,13 @@ const artworks = [
         file: "images/gift_for_you.png",
         medium: "像素繪製 (PNG)",
         date: "2025",
-        story: "Happy Valentine"
+        story: "Happy Valentine's Day"
     },
     {
         title: "pixel practice:crystal ball",
         category: "pixel",
         file: "images/crystal_ball.gif",
-        medium: "像素繪製(GIF)",
+        medium: "像素繪製 (GIF)",
         date: "2026",
         story: ""
     },
@@ -54,6 +54,22 @@ const artworks = [
         category: "pixel",
         file: "images/rotating_coin.gif",
         medium: "像素繪製(GIF)",
+        date: "2026",
+        story: ""
+    },
+    {
+        title: "種子福盤-左",
+        category: "craft",
+        file: "images/seed_charm_r.jpg",
+        medium: "種子・手工藝",
+        date: "2026",
+        story: ""
+    },
+    {
+        title: "種子福盤-右",
+        category: "craft",
+        file: "images/seed_charm_g.jpg",
+        medium: "種子・手工藝",
         date: "2026",
         story: ""
     },
